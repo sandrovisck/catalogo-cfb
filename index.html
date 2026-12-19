@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo Privado - Caça Fantasmas Brasil</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+</head>
+<body>
+<div id="login-screen">
+  <div class="login-box">
+    <h1>🔒 Catálogo Privado</h1>
+    <p>Caça Fantasmas Brasil</p>
+    <input type="password" id="password" placeholder="Digite a senha" autofocus>
+    <button onclick="checkPassword()">Entrar</button>
+    <p id="login-error" class="error"></p>
+  </div>
+</div>
+
+<div id="app" style="display:none;">
+  <header>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <img src="logo.png" alt="Logo" class="header-logo">
+      <h1>Catálogo Privado • Caça Fantasmas Brasil</h1>
+    </div>
+    <div class="stats" id="stats"></div>
+    <button onclick="logout()">Sair</button>
+  </header>
+
+  <nav>
+    <button onclick="showView('catalog')" class="active" id="btn-catalog">Catálogo</button>
+    <button onclick="showView('years')" id="btn-years">Por Ano</button>
+    <button onclick="showView('dashboard')" id="btn-dashboard">Dashboard Top 50</button>
+    <button onclick="showView('reeditados')" id="btn-reeditados">Arquivos CFB</button>
+  </nav>
+
+  <div class="controls">
+    <input type="text" id="search" placeholder="Buscar por título ou descrição..." oninput="filterVideos()">
+    <button onclick="clearSearch()" id="clear-search" style="display:none;">Limpar</button>
+    <select id="filter-status" onchange="filterVideos()">
+      <option value="all">Todos</option>
+      <option value="not-reeditado">Ainda não reeditados</option>
+      <option value="reeditado">Já reeditados</option>
+    </select>
+  </div>
+
+  <div class="sort-buttons">
+    <button onclick="setSort('views-desc')" id="sort-views-desc" class="sort-btn active">Mais visualizações</button>
+    <button onclick="setSort('views-asc')" id="sort-views-asc" class="sort-btn">Menos visualizações</button>
+    <button onclick="setSort('date-desc')" id="sort-date-desc" class="sort-btn">Mais recentes</button>
+    <button onclick="setSort('date-asc')" id="sort-date-asc" class="sort-btn">Mais antigos</button>
+    <button onclick="setSort('comments-desc')" id="sort-comments-desc" class="sort-btn">Mais comentários</button>
+    <button onclick="setSort('likes-desc')" id="sort-likes-desc" class="sort-btn">Mais likes</button>
+  </div>
+
+  <div id="catalog-view"></div>
+  <div id="years-view" style="display:none;"></div>
+  <div id="dashboard-view" style="display:none;"></div>
+  <div id="reeditados-view" style="display:none;"></div>
+</div>
+
+<!-- Modal de detalhes do vídeo -->
+<div id="modal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal()">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
