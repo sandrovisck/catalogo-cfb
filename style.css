@@ -58,7 +58,11 @@ nav button.active { background: #e50914; color: white; }
 .modal-actions a, .modal-actions button { padding: 0.7rem 1.2rem; border-radius: 6px; text-decoration: none; font-size: 0.95rem; cursor: pointer; border: none; }
 .modal-actions a { background: #e50914; color: white; }
 .modal-actions button { background: #333; color: white; }
-.modal-actions button.reeditado { background: #2ecc71; }
+.nearby-section { margin-top: 1.5rem; }
+.nearby-list { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.5rem; }
+.nearby-item { display: flex; gap: 0.8rem; align-items: center; cursor: pointer; padding: 0.4rem; border-radius: 6px; background: #1a1a1a; }
+.nearby-item:hover { background: #222; }
+.nearby-item img { width: 80px; height: 45px; object-fit: cover; border-radius: 4px; flex-shrink: 0; }
 
 .dashboard-section { padding: 1rem 2rem 2rem; }
 .dashboard-section h2 { margin-bottom: 1rem; font-size: 1.3rem; }

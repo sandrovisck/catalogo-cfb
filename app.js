@@ -1,5 +1,5 @@
 // ==================== CONFIGURAÇÃO ====================
-const PASSWORD = "St1@le02LuH";  // Mude esta senha!
+const PASSWORD = "fantasmas2026";  // Mude esta senha!
 const DATA_FILE = "videos.json";
 
 const firebaseConfig = {
@@ -55,6 +55,7 @@ async function loadData() {
 
     updateStats();
     filterVideos();
+    checkSharedVideo();
   } catch (e) {
     alert("Erro ao carregar videos.json. Certifique-se de que o arquivo está na mesma pasta.");
     console.error(e);
@@ -166,6 +167,7 @@ function renderGrid(videos, containerId) {
           </div>
           <div class="card-actions" onclick="event.stopPropagation()">
             <a href="${v.url}" target="_blank">Assistir</a>
+            <button onclick="shareVideo('${v.id}')" title="Copiar link">🔗</button>
             <button onclick="toggleReeditado('${v.id}')" class="${isReeditado ? 'reeditado' : ''}">
               ${isReeditado ? '✓ Reeditado' : 'Marcar'}
             </button>
@@ -183,6 +185,7 @@ function openModal(id) {
   const isReeditado = !!reeditados[v.id];
   const year = new Date(v.publishedAt).getFullYear();
   const date = new Date(v.publishedAt).toLocaleDateString("pt-BR");
+  const nearby = getNearbyVideos(v, 3); // ±3 dias
 
   document.getElementById("modal-body").innerHTML = `
     <img class="modal-img" src="${v.thumbnail}" alt="">
@@ -198,15 +201,70 @@ function openModal(id) {
       <div class="modal-description">${escapeHtml(v.description || "Sem descrição.")}</div>
       <div class="modal-actions">
         <a href="${v.url}" target="_blank">Assistir no YouTube</a>
+        <button onclick="shareVideo('${v.id}')">🔗 Copiar link</button>
         <button onclick="toggleReeditado('${v.id}'); openModal('${v.id}')" class="${isReeditado ? 'reeditado' : ''}">
           ${isReeditado ? '✓ Reeditado' : 'Marcar como Reeditado'}
         </button>
       </div>
+      ${nearby.length ? `
+      <div class="nearby-section">
+        <h3 style="margin-top:1.5rem;font-size:1.1rem;">Vídeos próximos (±3 dias)</h3>
+        <div class="nearby-list">
+          ${nearby.map(n => {
+            const d = new Date(n.publishedAt).toLocaleDateString("pt-BR");
+            return `
+            <div class="nearby-item" onclick="openModal('${n.id}')">
+              <img src="${n.thumbnail}" alt="">
+              <div>
+                <div style="font-weight:600;font-size:0.9rem;">${escapeHtml(n.title)}</div>
+                <div style="font-size:0.8rem;color:#aaa;">${d} • ${formatNumber(n.viewCount)} views</div>
+              </div>
+            </div>
+            `;
+          }).join("")}
+        </div>
+      </div>` : ""}
     </div>
   `;
 
   document.getElementById("modal").style.display = "flex";
   document.body.style.overflow = "hidden";
+}
+
+function getNearbyVideos(video, days = 3) {
+  const target = new Date(video.publishedAt);
+  const min = new Date(target);
+  min.setDate(min.getDate() - days);
+  const max = new Date(target);
+  max.setDate(max.getDate() + days);
+
+  return allVideos
+    .filter(v => {
+      if (v.id === video.id) return false;
+      const d = new Date(v.publishedAt);
+      return d >= min && d <= max;
+    })
+    .sort((a, b) => new Date(a.publishedAt) - new Date(b.publishedAt))
+    .slice(0, 12);
+}
+
+function shareVideo(id) {
+  const url = new URL(window.location.href);
+  url.searchParams.set("v", id);
+  navigator.clipboard.writeText(url.toString()).then(() => {
+    alert("Link copiado!\n\n" + url.toString());
+  }).catch(() => {
+    prompt("Copie o link:", url.toString());
+  });
+}
+
+// Abrir vídeo automaticamente se houver ?v=ID na URL
+function checkSharedVideo() {
+  const params = new URLSearchParams(window.location.search);
+  const vid = params.get("v");
+  if (vid && allVideos.length) {
+    setTimeout(() => openModal(vid), 300);
+  }
 }
 
 function closeModal() {
