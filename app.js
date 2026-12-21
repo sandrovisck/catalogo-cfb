@@ -87,11 +87,11 @@ function showView(view) {
   document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
   document.getElementById("btn-" + view).classList.add("active");
 
-  // Mostra ou esconde os botões de ordenação
+  // Mostra ou esconde os botões de ordenação e filtros de data
   const sortButtons = document.querySelector(".sort-buttons");
-  if (sortButtons) {
-    sortButtons.style.display = view === "catalog" ? "flex" : "none";
-  }
+  const dateFilters = document.querySelector(".date-filters");
+  if (sortButtons) sortButtons.style.display = view === "catalog" ? "flex" : "none";
+  if (dateFilters) dateFilters.style.display = view === "catalog" ? "flex" : "none";
 
   if (view === "dashboard") renderDashboard();
   if (view === "reeditados") renderReeditados();
@@ -102,6 +102,12 @@ function showView(view) {
 function clearSearch() {
   document.getElementById("search").value = "";
   document.getElementById("clear-search").style.display = "none";
+  filterVideos();
+}
+
+function clearDates() {
+  document.getElementById("date-from").value = "";
+  document.getElementById("date-to").value = "";
   filterVideos();
 }
 
@@ -120,6 +126,31 @@ function filterVideos() {
   
   const sort = currentSort;
   const status = document.getElementById("filter-status").value;
+  const dateFrom = document.getElementById("date-from").value;
+  const dateTo = document.getElementById("date-to").value;
+
+  let filtered = allVideos.filter(v => {
+    const matchSearch = !search || 
+      v.title.toLowerCase().includes(search) || 
+      (v.description || "").toLowerCase().includes(search);
+    const isReeditado = !!reeditados[v.id];
+    const matchStatus = status === "all" || 
+      (status === "reeditado" && isReeditado) || 
+      (status === "not-reeditado" && !isReeditado);
+
+    let matchDate = true;
+    if (dateFrom || dateTo) {
+      const pub = new Date(v.publishedAt);
+      if (dateFrom && pub < new Date(dateFrom)) matchDate = false;
+      if (dateTo) {
+        const to = new Date(dateTo);
+        to.setHours(23,59,59,999);
+        if (pub > to) matchDate = false;
+      }
+    }
+
+    return matchSearch && matchStatus && matchDate;
+  });
 
   let filtered = allVideos.filter(v => {
     const matchSearch = !search || 

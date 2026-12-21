@@ -25,7 +25,10 @@ nav button.active { background: #e50914; color: white; }
 .controls input { flex: 1; min-width: 200px; }
 .controls button { background: #333; cursor: pointer; }
 
-.sort-buttons { display: flex; gap: 0.5rem; padding: 0 2rem 1rem; flex-wrap: wrap; }
+.date-filters { display: flex; gap: 1rem; padding: 0 2rem 1rem; align-items: center; flex-wrap: wrap; }
+.date-filters label { color: #ccc; font-size: 0.9rem; }
+.date-filters input[type="date"] { background: #222; color: white; border: none; padding: 0.4rem 0.6rem; border-radius: 6px; }
+.date-filters button { background: #333; color: white; border: none; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; }
 .sort-btn { background: #222; color: #ccc; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem; }
 .sort-btn.active { background: #e50914; color: white; }
 

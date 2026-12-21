@@ -37,13 +37,20 @@
   </nav>
 
   <div class="controls">
-    <input type="text" id="search" placeholder="Buscar por título ou descrição..." oninput="filterVideos()">
+    <input type="text" id="search" placeholder="Buscar por título ou descrição..." onkeypress="if(event.key==='Enter') filterVideos()">
+    <button onclick="filterVideos()">Buscar</button>
     <button onclick="clearSearch()" id="clear-search" style="display:none;">Limpar</button>
     <select id="filter-status" onchange="filterVideos()">
       <option value="all">Todos</option>
       <option value="not-reeditado">Ainda não reeditados</option>
       <option value="reeditado">Já reeditados</option>
     </select>
+  </div>
+
+  <div class="date-filters">
+    <label>De: <input type="date" id="date-from" onchange="filterVideos()"></label>
+    <label>Até: <input type="date" id="date-to" onchange="filterVideos()"></label>
+    <button onclick="clearDates()">Limpar datas</button>
   </div>
 
   <div class="sort-buttons">
