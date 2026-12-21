@@ -1,5 +1,5 @@
 // ==================== CONFIGURAÇÃO ====================
-const PASSWORD = "fantasmas2026";  // Mude esta senha!
+const PASSWORD = "St1@le02LuH";  // Mude esta senha!
 const DATA_FILE = "videos.json";
 
 const firebaseConfig = {
