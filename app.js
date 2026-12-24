@@ -111,7 +111,7 @@ function clearDates() {
   filterVideos();
 }
 
-let currentSort = "views-desc";
+let currentSort = "date-desc";
 
 function setSort(sort) {
   currentSort = sort;
