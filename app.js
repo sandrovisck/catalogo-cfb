@@ -152,17 +152,6 @@ function filterVideos() {
     return matchSearch && matchStatus && matchDate;
   });
 
-  let filtered = allVideos.filter(v => {
-    const matchSearch = !search || 
-      v.title.toLowerCase().includes(search) || 
-      (v.description || "").toLowerCase().includes(search);
-    const isReeditado = !!reeditados[v.id];
-    const matchStatus = status === "all" || 
-      (status === "reeditado" && isReeditado) || 
-      (status === "not-reeditado" && !isReeditado);
-    return matchSearch && matchStatus;
-  });
-
   filtered.sort((a, b) => {
     switch (sort) {
       case "views-desc": return b.viewCount - a.viewCount;
